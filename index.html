@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Smart Student Utility Web App</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<nav class="navbar">
+    <div class="nav-left">Smart Student Utility Web App</div>
+</nav>
+<section class="container">
+
+    <div class="card grade-card">
+        <h3>Student Grade Calculator</h3>
+        <input type="text" id="studentName" placeholder="Student Name">
+        <input type="number" id="mark1" placeholder="Subject 1" min="0" max="100">
+        <input type="number" id="mark2" placeholder="Subject 2" min="0" max="100">
+        <input type="number" id="mark3" placeholder="Subject 3" min="0" max="100">
+        <input type="number" id="mark4" placeholder="Subject 4" min="0" max="100">
+        <input type="number" id="mark5" placeholder="Subject 5" min="0" max="100">
+        <button onclick="calculateGrade()">Calculate</button>
+        <button onclick="resetGrade()">Reset</button>
+        <p id="gradeResult"></p>
+    </div>
+
+    <div class="card palindrome-card">
+        <h3>Palindrome Checker</h3>
+        <input type="text" id="palInput" placeholder="Enter a word" onkeyup="countChars()">
+        <p>Character Count: <span id="charCount">0</span></p>
+        <button onclick="checkPalindrome()">Check</button>
+        <button onclick="resetPalindrome()">Reset</button>
+        <p id="palResult"></p>
+    </div>
+
+    <div class="card number-card">
+        <h3>Number Analyzer</h3>
+        <input type="number" id="numInput" placeholder="Enter a number">
+        <button onclick="analyzeNumber()">Analyze</button>
+        <button onclick="resetNumber()">Reset</button>
+        <p id="numResult"></p>
+        <p id="loopResult"></p>
+    </div>
+
+    <div class="card login-card">
+        <h3>Login</h3>
+        <input type="text" id="username" placeholder="Username">
+        <input type="password" id="password" placeholder="Password">
+        <button onclick="login()">Login</button>
+        <button onclick="resetLogin()">Reset</button>
+        <p id="loginResult"></p>
+    </div>
+</section>
+
+<script>
+function calculateGrade() {
+    var name = document.getElementById("studentName").value;
+    var marks = [
+        Number(document.getElementById("mark1").value),
+        Number(document.getElementById("mark2").value),
+        Number(document.getElementById("mark3").value),
+        Number(document.getElementById("mark4").value),
+        Number(document.getElementById("mark5").value)
+    ];
+    var total = 0;
+    for (var i = 0; i < marks.length; i++) {
+        total += marks[i];
+    }
+    var average = total / marks.length;
+    var grade = "";
+    var color = "";
+    if (average >= 90) {
+        grade = "A+";
+        color = "green";
+    } else if (average >= 75) {
+        grade = "A";
+        color = "blue";
+    } else if (average >= 60) {
+        grade = "B";
+        color = "orange";
+    } else if (average >= 50) {
+        grade = "C";
+        color = "purple";
+    } else {
+        grade = "Fail";
+        color = "red";
+    }
+    document.getElementById("gradeResult").innerHTML =
+        "Name: " + name + "<br>" +
+        "Total: " + total + "<br>" +
+        "Average: " + average.toFixed(2) + "<br>" +
+        "Grade: <span style='color:" + color + "; font-weight:bold'>" + grade + "</span>";
+}
+
+function resetGrade() {
+    document.getElementById("studentName").value = "";
+    document.getElementById("mark1").value = "";
+    document.getElementById("mark2").value = "";
+    document.getElementById("mark3").value = "";
+    document.getElementById("mark4").value = "";
+    document.getElementById("mark5").value = "";
+    document.getElementById("gradeResult").innerHTML = "";
+}
+
+function checkPalindrome() {
+    var word = document.getElementById("palInput").value;
+    var reversed = "";
+    for (var i = word.length - 1; i >= 0; i--) {
+        reversed += word[i];
+    }
+    if (word === reversed) {
+        document.getElementById("palResult").innerHTML = "It is Palindrome";
+    } else {
+        document.getElementById("palResult").innerHTML = "Not a Palindrome";
+    }
+}
+
+function countChars() {
+    var text = document.getElementById("palInput").value;
+    document.getElementById("charCount").innerHTML = text.length;
+}
+
+function resetPalindrome() {
+    document.getElementById("palInput").value = "";
+    document.getElementById("palResult").innerHTML = "";
+    document.getElementById("charCount").innerHTML = "0";
+}
+
+function analyzeNumber() {
+    var num = Number(document.getElementById("numInput").value);
+    var result = "";
+    if (num % 2 === 0) {
+        result += "Even<br>";
+    } else {
+        result += "Odd<br>";
+    }
+
+    if (num > 0) {
+        result += "Positive";
+    } else if (num < 0) {
+        result += "Negative";
+    } else {
+        result += "Zero";
+    }
+    document.getElementById("numResult").innerHTML = result;
+    var numbers = "";
+    for (var i = 1; i <= num; i++) {
+        numbers += i + " ";
+    }
+    document.getElementById("loopResult").innerHTML = numbers;
+}
+
+function resetNumber() {
+    document.getElementById("numInput").value = "";
+    document.getElementById("numResult").innerHTML = "";
+    document.getElementById("loopResult").innerHTML = "";
+}
+
+function login() {
+    var user = document.getElementById("username").value;
+    var pass = document.getElementById("password").value;
+    if (user === "admin" && pass === "12345") {
+        document.getElementById("loginResult").innerHTML = "Login Successful";
+    } else {
+        document.getElementById("loginResult").innerHTML = "Invalid Credentials";
+    }
+}
+
+function resetLogin() {
+    document.getElementById("username").value = "";
+    document.getElementById("password").value = "";
+    document.getElementById("loginResult").innerHTML = "";
+}
+</script>
+</body>
+</html>
